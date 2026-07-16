@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual environment
+venv/
+.env/
+
+# Model files
+*.pt
+*.onnx
+
+# Images and outputs
+captures/
+*.jpg
+
+
+# Logs
+*.log
+*.csv
+
+# VS Code settings
+.vscode/
+
+# Environment variables
+.env

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Family Face Recognition</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="logo">FaceID</div>
+    </div>
+
+    <div class="main-container">
+        <h1>Family Face Recognition</h1>
+        <p class="subtitle">Look into the camera — detection happens automatically</p>
+
+        <div class="camera-section">
+            <video id="video" autoplay playsinline></video>
+            <canvas id="canvas" style="display:none;"></canvas>
+
+            <p id="statusText"></p>
+        </div>
+
+        <div id="resultCard" class="result-card" style="display:none;">
+            <h2 id="resultName">-</h2>
+            <p id="resultConfidence"></p>
+            <div class="details-grid">
+                <div class="detail-box">
+                    <span class="detail-label">Age</span>
+                    <span id="resultAge" class="detail-value">-</span>
+                </div>
+                <div class="detail-box">
+                    <span class="detail-label">Occupation</span>
+                    <span id="resultOccupation" class="detail-value">-</span>
+                </div>
+                <div class="detail-box">
+                    <span class="detail-label">Height</span>
+                    <span id="resultHeight" class="detail-value">-</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const video = document.getElementById("video");
+        const canvas = document.getElementById("canvas");
+        const statusText = document.getElementById("statusText");
+        const resultCard = document.getElementById("resultCard");
+
+        async function startCamera() {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+                video.srcObject = stream;
+            } catch (err) {
+                statusText.innerText = "Could not access camera: " + err.message;
+                console.error(err);
+            }
+        }
+
+        startCamera();
+
+        async function captureAndRecognize() {
+            if (video.videoWidth === 0) return; // camera not ready yet
+
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+            canvas.toBlob(async (blob) => {
+                const formData = new FormData();
+                formData.append("file", blob, "capture.jpg");
+
+                try {
+                    const response = await fetch("/recognize", {
+                        method: "POST",
+                        body: formData
+                    });
+
+                    const data = await response.json();
+
+                    if (data.success) {
+                        statusText.innerText = "Match found";
+
+                        document.getElementById("resultName").innerText = data.details.name;
+                        document.getElementById("resultConfidence").innerText =
+                            "Confidence: " + (data.confidence * 100).toFixed(0) + "%";
+                        document.getElementById("resultAge").innerText = data.details.age;
+                        document.getElementById("resultOccupation").innerText = data.details.occupation;
+                        document.getElementById("resultHeight").innerText = data.details.height;
+
+                        resultCard.style.display = "block";
+                    } else {
+                        statusText.innerText = data.message || "No match found.";
+                        resultCard.style.display = "none";
+                    }
+
+                } catch (err) {
+                    statusText.innerText = "Error contacting server.";
+                    console.error(err);
+                }
+            }, "image/jpeg");
+        }
+
+        // Automatically run detection every 3 seconds — no button needed
+        setInterval(captureAndRecognize, 3000);
+    </script>
+
+</body>
+</html>

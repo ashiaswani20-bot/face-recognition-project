@@ -1,0 +1,132 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+    color: #fff;
+    min-height: 100vh;
+}
+
+.navbar {
+    padding: 20px 50px;
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #22d3ee, #a78bfa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.main-container {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.main-container h1 {
+    font-size: 34px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #cbd5e1;
+    margin-bottom: 35px;
+    font-size: 15px;
+}
+
+.camera-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+#video {
+    width: 420px;
+    max-width: 90%;
+    border-radius: 20px;
+    border: 3px solid #22d3ee;
+    box-shadow: 0 8px 30px rgba(34, 211, 238, 0.3);
+}
+
+#captureBtn {
+    padding: 14px 34px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(90deg, #22d3ee, #a78bfa);
+    color: #1e1b4b;
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+#captureBtn:hover {
+    transform: translateY(-3px);
+}
+
+#statusText {
+    color: #a5f3fc;
+    font-weight: 500;
+    min-height: 20px;
+}
+
+.result-card {
+    max-width: 420px;
+    margin: 30px auto 0;
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+    padding: 30px;
+    backdrop-filter: blur(10px);
+}
+
+.result-card h2 {
+    font-size: 26px;
+    margin-bottom: 5px;
+    background: linear-gradient(90deg, #22d3ee, #a78bfa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.result-card p {
+    color: #cbd5e1;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.details-grid {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.detail-box {
+    flex: 1;
+    background-color: rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    padding: 14px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.detail-label {
+    font-size: 11px;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.detail-value {
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+}
